@@ -41,9 +41,24 @@ const tasks = [
         subject: "DSA",
         task: "Solve array problems",
         hours: 3,
+        completed: true
+    },
+    {
+        id: 3,
+        subject: "JavaScript",
+        task: "Learn Map and Filter",
+        hours: 2,
         completed: false
-    }
+    },
 ];
+let display=function(tasks){
+    let count=1
+    for(let t of tasks)
+        {
+            console.log(count,t.task)
+            count++
+        }
+}
 console.log("-------StudySprint-Task Manager-------")
 let c=process.argv[2];
 function addTask(tid,sub,tsk,h)
@@ -110,4 +125,32 @@ else if(c=='report')//edge case improvement
         console.log("Critical")
     }
    }
+}
+else if(c=='search')
+{
+    let key=process.argv[3].toLowerCase()
+    let a2=tasks.filter((t)=>t.subject.toLowerCase()==key || t.task.toLowerCase()==key)
+    if(a2.length>0)
+    console.log(a2)
+    else
+        console.log("No Results Found")
+}
+else if(c=='filter')
+{
+    let type=process.argv[3]
+    if(type=='all')
+    {
+        display(tasks)
+    }
+    else if(type=='completed')
+    {
+        let a2=tasks.filter((taskObj)=>(taskObj.completed===true))
+        display(a2)
+    }
+    else if(type=='pending')
+    {
+        let a2=tasks.filter((taskObj)=>(taskObj.completed===false))
+        display(a2)
+        
+    }
 }
